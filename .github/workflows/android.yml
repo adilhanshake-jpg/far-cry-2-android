@@ -1,0 +1,29 @@
+name: Build Far Cry 2 Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/android.yml'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+
+    steps:
+      - name: Download source
+        uses: actions/checkout@v4
+
+      - name: Build Lazy-JIT APK
+        run: JOBS=2 ./build.sh --lazy
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: FarCry2-Android-APK
+          path: |
+            out/*.apk
+            out/SHA256SUMS.txt
+          if-no-files-found: error
+          
